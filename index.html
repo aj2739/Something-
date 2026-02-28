@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Smriti Ji 💐</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+  background-size:400% 400%;
+  animation:gradient 12s ease infinite;
+  color:white;
+  text-align:center;
+}
+
+@keyframes gradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.screen{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:20px;
+  opacity:0;
+  transform:scale(1.1);
+  transition:all .6s ease;
+}
+
+.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:2;
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;
+  max-width:90%;
+  text-shadow:0 0 15px rgba(255,255,255,0.7);
+}
+
+button{
+  padding:12px 25px;
+  margin:12px;
+  font-size:1rem;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  transition:.3s;
+  font-weight:500;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.yes-btn{background:#ff4e50;color:white;}
+.no-btn{background:white;color:#ff4e50;position:absolute;}
+.option-btn{background:white;color:#ff4e50;}
+
+img{
+  width:200px;
+  margin-bottom:20px;
+}
+
+/* Rose petals */
+.petal{
+  position:absolute;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Calendar */
+.calendar{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px;
+  margin-top:20px;
+  max-width:320px;
+}
+
+.day{
+  background:rgba(255,255,255,0.2);
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.day:hover{
+  background:white;
+  color:#ff4e50;
+  transform:scale(1.1);
+}
+
+canvas{
+  position:absolute;
+  top:0;
+  left:0;
+}
+
+#intro{
+  background:black;
+  color:white;
+  font-size:2rem;
+  letter-spacing:2px;
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO SCREEN -->
+<div class="screen active" id="intro">
+  <div>Loading Something Special For You... 💖</div>
+</div>
+
+<!-- MAIN QUESTION -->
+<div class="screen" id="screen1">
+  <img src="image.JPG>
+  <h1 id="typingText"></h1>
+  <div>
+    <button class="yes-btn" onclick="yesClicked()">Yes 💕</button>
+    <button class="no-btn" id="noBtn">No 😅</button>
+  </div>
+</div>
+
+<!-- FIREWORKS -->
+<div class="screen" id="fireworksScreen">
+  <canvas id="fireworks"></canvas>
+  <h1>She said YESSSS 💖✨</h1>
+</div>
+
+<!-- DATE OPTIONS -->
+<div class="screen" id="screen3">
+  <h1>Choose our first date 💐</h1>
+  <button class="option-btn" onclick="chooseOption('Cafe ☕')">Cafe ☕</button>
+  <button class="option-btn" onclick="chooseOption('Zoo & Lake 🦁🌊')">Zoo & Lake 🦁🌊</button>
+  <button class="option-btn" onclick="chooseOption('Movie 🎬')">Movie 🎬</button>
+</div>
+
+<!-- CALENDAR -->
+<div class="screen" id="screen4">
+  <h1 id="finalText"></h1>
+  <div class="calendar" id="calendar"></div>
+</div>
+
+<script>
+
+// Intro transition
+setTimeout(()=>{
+  switchScreen("intro","screen1");
+  typeEffect();
+},2500);
+
+// Typing effect
+const text="Will you go out with me, Smriti Ji? 💖";
+let index=0;
+function typeEffect(){
+  if(index<text.length){
+    document.getElementById("typingText").innerHTML+=text.charAt(index);
+    index++;
+    setTimeout(typeEffect,50);
+  }
+}
+
+// Rose petals
+setInterval(()=>{
+  const petal=document.createElement("div");
+  petal.classList.add("petal");
+  petal.innerHTML="🌹";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=(Math.random()*3+4)+"s";
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),7000);
+},400);
+
+// No button escape
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+  noBtn.style.left=Math.random()*(window.innerWidth-100)+"px";
+  noBtn.style.top=Math.random()*(window.innerHeight-50)+"px";
+});
+
+// Switch screens
+function switchScreen(from,to){
+  document.getElementById(from).classList.remove("active");
+  document.getElementById(to).classList.add("active");
+}
+
+// Yes clicked
+function yesClicked(){
+  switchScreen("screen1","fireworksScreen");
+  startFireworks();
+  setTimeout(()=>switchScreen("fireworksScreen","screen3"),5000);
+}
+
+// Choose option
+function chooseOption(option){
+  switchScreen("screen3","screen4");
+  document.getElementById("finalText").innerHTML=
+    `Perfect! Our ${option} date it is 💕<br>Pick a March day 🌸`;
+  generateCalendar(option);
+}
+
+// Calendar
+function generateCalendar(option){
+  const cal=document.getElementById("calendar");
+  cal.innerHTML="";
+  for(let i=1;i<=31;i++){
+    const day=document.createElement("div");
+    day.classList.add("day");
+    day.innerText=i;
+    day.onclick=()=>{
+      const msg=`She said YES! 💖 Our ${option} date is on March ${i}!`;
+      window.location.href=`https://wa.me/918700443629?text=${encodeURIComponent(msg)}`;
+    };
+    cal.appendChild(day);
+  }
+}
+
+// Fireworks
+function startFireworks(){
+  const canvas=document.getElementById("fireworks");
+  const ctx=canvas.getContext("2d");
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+
+  let particles=[];
+  for(let i=0;i<250;i++){
+    particles.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      dx:(Math.random()-0.5)*14,
+      dy:(Math.random()-0.5)*14
+    });
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fillStyle="white";
+      ctx.fill();
+      p.x+=p.dx;
+      p.y+=p.dy;
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+</script>
+</body>
+</html>
